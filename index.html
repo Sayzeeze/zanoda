@@ -193,7 +193,7 @@ footer p{margin:0;font-size:17px;color:#e0d8d2}
     </div>
     <div class="notice">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 5v6M10 14v1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <span>Onze volledige menukaart met prijzen komt hier binnenkort. Vragen over een gerecht? Bel ons gerust op <a href="tel:+31628180518">06 2818 0518</a>.</span>
+      <span>Onze volledige menukaart met prijzen komt hier binnenkort. Vragen over een gerecht? Bel ons gerust op <a href="tel:+31628180518">06 28180518</a>.</span>
     </div>
     <div class="menu">
       <article class="cat">
@@ -265,7 +265,7 @@ footer p{margin:0;font-size:17px;color:#e0d8d2}
         </div>
         <div>
           <h3>Contact</h3>
-          <p>Telefoon: <a href="tel:+31628180518">06 2818 0518</a></p>
+          <p>Telefoon: <a href="tel:+31628180518">06 28180518</a></p>
           <p>E-mail: <a href="mailto:zanoda.eethuis@gmail.com">zanoda.eethuis@gmail.com</a></p>
         </div>
       </aside>
@@ -298,7 +298,7 @@ footer p{margin:0;font-size:17px;color:#e0d8d2}
   <div class="wrap">
     <div><b>Za-No'da Turks Eethuis</b><p>Authentiek Turks eten in het hart van Breda.</p></div>
     <div><b>Adres</b><p>Sluissingel 4<br>4811 TA Breda</p></div>
-    <div><b>Contact</b><p><a href="tel:+31628180518">06 2818 0518</a><br><a href="mailto:zanoda.eethuis@gmail.com">zanoda.eethuis@gmail.com</a></p></div>
+    <div><b>Contact</b><p><a href="tel:+31628180518">06 28180518</a><br><a href="mailto:zanoda.eethuis@gmail.com">zanoda.eethuis@gmail.com</a></p></div>
     <div><b>Open</b><p>Di t/m zo 16:00 – 23:00<br>Maandag gesloten</p></div>
   </div>
   <p class="small">© <span id="jaar">2026</span> Za-No'da Turks Eethuis</p>
@@ -430,7 +430,7 @@ footer p{margin:0;font-size:17px;color:#e0d8d2}
     const tekst = `Hallo Za-No'da, ik wil graag reserveren:\nNaam: ${d.naam}\nDatum: ${leesbaar(d.datum)}\nTijd: ${d.tijd}\nPersonen: ${d.personen}\nTelefoon: ${d.telefoon}` + (d.opmerking.trim() ? `\nOpmerking: ${d.opmerking}` : "");
     const wa = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(tekst);
     toon(`<h3>Bijna klaar</h3>
-      <p>Je reservering kon niet automatisch worden verstuurd. Stuur hem met één klik via WhatsApp, of bel ons op <b>06 2818 0518</b>.</p>
+      <p>Je reservering kon niet automatisch worden verstuurd. Stuur hem met één klik via WhatsApp, of bel ons op <b>06 28180518</b>.</p>
       <div class="btns"><a class="btn wa" href="${wa}" target="_blank" rel="noopener">Verstuur via WhatsApp</a>
       <button type="button" class="btn ghost" id="res-back">Gegevens aanpassen</button></div>`, "alt");
     $("res-back").addEventListener("click", terug);
@@ -442,7 +442,7 @@ footer p{margin:0;font-size:17px;color:#e0d8d2}
       <p>${bevestigd
         ? `We zien je graag op <b>${esc(leesbaar(d.datum))} om ${esc(d.tijd)}</b> met ${esc(d.personen)} ${p}. Je krijgt ook een bevestiging per mail.`
         : `Je reservering voor <b>${esc(leesbaar(d.datum))} om ${esc(d.tijd)}</b> met ${esc(d.personen)} ${p} is bij ons binnen. Tot dan!`}</p>
-      <p>Iets veranderen of annuleren? Bel ons op <b>06 2818 0518</b>.</p>`, "ok");
+      <p>Iets veranderen of annuleren? Bel ons op <b>06 28180518</b>.</p>`, "ok");
   }
 
   form.addEventListener("submit", async e => {
