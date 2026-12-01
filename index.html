@@ -53,12 +53,13 @@ nav a.cta:hover{background:var(--or-hi)}
 .xmas-board{border:2px solid var(--or);outline:1px solid rgba(244,146,90,.45);outline-offset:6px;background:rgba(0,0,0,.38);padding:clamp(22px,4vw,46px);
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,60px);align-items:start}
 .xmas h2{font-size:clamp(40px,5.4vw,60px);color:#fff;margin-bottom:14px}
-.xmas-head > p:not(.kicker){color:#e8e1dc;margin:0;max-width:44ch}
-.xmas .tags{margin:18px 0 24px}
-.prijs{font:400 clamp(36px,4.4vw,48px)/1 "Yeseva One",serif;color:var(--or);margin:0 0 28px}
+.xmas-intro{color:#e8e1dc;margin:0;max-width:44ch}
+.xmas .tags{margin:18px 0 28px}
+.xmas .prijs{font:400 clamp(36px,4.4vw,48px)/1 "Yeseva One",serif;color:#e8e1dc;margin:0 0 26px}
 .prijs span{font:600 18px/1 "Barlow Semi Condensed",sans-serif;color:var(--muted);margin-left:8px}
-.xmas .hint{margin-top:22px;line-height:1.45;max-width:46ch}
-.kerst-keuze{margin:0 0 24px;font-weight:600;color:#fff;line-height:1.4;max-width:40ch}
+.xmas .kerst-keuze{margin:0 0 26px;font-weight:600;color:#fff;line-height:1.4;max-width:40ch}
+.xmas .btns{gap:14px}
+.xmas .hint{margin:24px 0 0;line-height:1.5;max-width:46ch}
 .gangen{margin:0;display:grid;gap:18px}
 .gangen > div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px;padding-bottom:18px;border-bottom:1px dashed #5a524d}
 .gangen > div:last-child{border-bottom:0;padding-bottom:0}
@@ -113,7 +114,9 @@ form{display:grid;gap:16px;background:rgba(0,0,0,.35);border:1px solid var(--lin
 label{display:grid;gap:6px;font-weight:600;font-size:16px}
 label small{font-weight:400;color:var(--muted)}
 input,select,textarea{font:inherit;font-size:17px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;min-height:50px;width:100%}
-input[type=date]{color-scheme:dark}
+/* iPhone: datumveld niet breder laten worden dan zijn vak (anders schuift het onder "Tijd") */
+input[type=date]{color-scheme:dark;-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 textarea{min-height:96px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px rgba(244,146,90,.25)}
 option:disabled{color:#776f6a}
@@ -194,7 +197,7 @@ footer p{margin:0;font-size:17px;color:#e0d8d2}
       <div class="xmas-head">
         <p class="kicker">Kerst bij Za-No'da</p>
         <h2>Kerstmenu 2026</h2>
-        <p>Een speciaal driegangenmenu, met liefde bereid, om met je familie en vrienden van de feestdagen te genieten.</p>
+        <p class="xmas-intro">Een speciaal driegangenmenu, met liefde bereid, om met je familie en vrienden van de feestdagen te genieten.</p>
         <ul class="tags">
           <li>Kerstavond 24 dec</li>
           <li>1e kerstdag 25 dec</li>
