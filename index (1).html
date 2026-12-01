@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Za-No'da Turks Eethuis</title>
+<meta name="description" content="Za-No'da Turks Eethuis aan de Sluissingel in Breda. Authentiek Turks eten, halal, met terras en afhalen. Reserveer online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm en gastvrij, in de stijl van de eigen menukaart van de zaak
+   IDEA: het krijtbord-menu van Za-No'da: zwart bord, oranje sierletters, foto's als ingeplakte kiekjes
+   PICTURE: echte foto's van het eten in witte, scheve fotolijstjes op het bord
+   COLOUR and TYPE: krijtzwart, oranje #f4925a, wit; Yeseva One + Barlow Semi Condensed
+   LAYOUT: zwarte kop, kerstmenu (tijdelijk), hero met omkaderde titel en foto's, banden Menu / Reserveren / Over ons, footer */
+:root{color-scheme:dark;
+  --bg:#121111;--board:#1a1918;--ink:#f6f2ee;--muted:#bdb4ad;
+  --or:#f4925a;--or-hi:#ffad7d;--line:#3a3532;--field:#201e1d;
+  --chalk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;color:var(--ink);font:18px/1.55 "Barlow Semi Condensed",system-ui,sans-serif;overflow-x:clip;
+  background:var(--chalk),radial-gradient(ellipse at 20% 0%,#2a2725 0,transparent 55%),radial-gradient(ellipse at 90% 60%,#24211f 0,transparent 50%),var(--bg)}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(36px,5vw,50px);color:var(--or)}
+h3{font-size:24px;color:var(--or)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,6vw,92px) max(5vw,16px)}
+.rule{border:0;border-top:2px solid rgba(255,255,255,.85);margin:0}
+
+/* Kop */
+header{position:sticky;top:0;z-index:10;background:rgba(14,13,13,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:1280px;margin:0 auto}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;margin-right:auto}
+.logo b{font:400 28px/1 "Yeseva One",serif;color:var(--or)}
+.logo span{font-size:16px;color:var(--muted)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:17px}
+nav a:hover{background:rgba(255,255,255,.08)}
+nav a.cta{background:var(--or);color:#1b0f08}
+nav a.cta:hover{background:var(--or-hi)}
+
+/* Kerstmenu (tijdelijk, verdwijnt vanzelf na KERST_TOT) */
+.xmas{padding-bottom:0}
+.xmas-board{border:2px solid var(--or);outline:1px solid rgba(244,146,90,.45);outline-offset:6px;background:rgba(0,0,0,.38);padding:clamp(22px,4vw,46px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,60px);align-items:start}
+.xmas h2{font-size:clamp(40px,5.4vw,60px);color:#fff;margin-bottom:14px}
+.xmas-head > p:not(.kicker){color:#e8e1dc;margin:0;max-width:44ch}
+.xmas .tags{margin:18px 0 24px}
+.prijs{font:400 clamp(36px,4.4vw,48px)/1 "Yeseva One",serif;color:var(--or);margin:0 0 28px}
+.prijs span{font:600 18px/1 "Barlow Semi Condensed",sans-serif;color:var(--muted);margin-left:8px}
+.xmas .hint{margin-top:22px;line-height:1.45;max-width:46ch}
+.kerst-keuze{margin:0 0 24px;font-weight:600;color:#fff;line-height:1.4;max-width:40ch}
+.gangen{margin:0;display:grid;gap:18px}
+.gangen > div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px;padding-bottom:18px;border-bottom:1px dashed #5a524d}
+.gangen > div:last-child{border-bottom:0;padding-bottom:0}
+.gangen dt{font:400 22px/1.3 "Yeseva One",serif;color:var(--or)}
+.gangen dd{margin:0;font-size:19px}
+.gangen .met{display:block;margin-top:10px;color:var(--muted);font-size:17px}
+.gangen ul{margin:4px 0 0;padding-left:20px}
+.gangen li{margin:3px 0}
+.gangen li::marker{color:var(--or)}
+
+/* Hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.kicker{color:var(--or);font:400 22px/1.2 "Yeseva One",serif;margin:0 0 14px}
+.frame{margin-bottom:22px}
+.hero h1{font-size:clamp(40px,5.4vw,62px);color:#fff}
+.hero p{font-size:20px;max-width:36ch;margin:0 0 26px;color:#e8e1dc}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font:700 18px/1 "Barlow Semi Condensed",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.or{background:var(--or);color:#1b0f08}
+.btn.or:hover{background:var(--or-hi)}
+.btn.line{border-color:rgba(255,255,255,.75);color:#fff;background:transparent}
+.btn.line:hover{background:rgba(255,255,255,.08)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:26px 0 0;padding:0;list-style:none;font-size:17px;color:#e8e1dc}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or)}
+.photos{position:relative;padding:0 6% 14% 0}
+.snap{margin:0;background:#fff;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.snap img{display:block;width:100%;height:100%;object-fit:cover}
+.photos .big{transform:rotate(2.5deg);aspect-ratio:4/3}
+.photos .small{position:absolute;width:44%;right:0;bottom:0;aspect-ratio:1;transform:rotate(-5deg)}
+@media(prefers-reduced-motion:no-preference){
+  .photos .big,.photos .small{transition:transform .5s ease}
+  .photos:hover .big{transform:rotate(1deg)}.photos:hover .small{transform:rotate(-2deg) translateY(-6px)}
+}
+
+/* Menu */
+.intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin:22px 0 30px}
+.intro p{margin:0;max-width:56ch;color:var(--muted)}
+.notice{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(255,255,255,.3);padding:14px 18px;margin-bottom:34px;font-size:17px}
+.notice svg{flex:none;margin-top:4px;color:var(--or)}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:30px 26px}
+.cat{display:flex;flex-direction:column;gap:12px}
+.cat .snap{aspect-ratio:1;transform:rotate(-1.5deg)}
+.cat:nth-child(even) .snap{transform:rotate(1.8deg)}
+.cat h3{margin-top:10px}
+.cat p{margin:0;color:var(--muted);font-size:17px}
+
+/* Reserveren */
+.res-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:start}
+form{display:grid;gap:16px;background:rgba(0,0,0,.35);border:1px solid var(--line);padding:clamp(18px,3vw,30px)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:16px}
+label small{font-weight:400;color:var(--muted)}
+input,select,textarea{font:inherit;font-size:17px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;min-height:50px;width:100%}
+input[type=date]{color-scheme:dark}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px rgba(244,146,90,.25)}
+option:disabled{color:#776f6a}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.avail{font-size:15px;color:var(--muted);margin:-6px 0 0;min-height:1.2em}
+.avail.warn{color:var(--or-hi)}
+.err{color:#ff8a80;font-size:16px;font-weight:600;margin:0}
+.err:empty{display:none}
+form .btn{justify-self:start}
+form .btn[disabled]{opacity:.6;cursor:wait}
+.hint{font-size:15px;color:var(--muted);margin:0}
+.status{padding:20px 22px;display:none;border:2px solid var(--or);background:rgba(0,0,0,.35)}
+.status.show{display:block}
+.status.ok{border-color:#5fd39a}
+.status h3{margin-bottom:8px}
+.status.ok h3{color:#7fe0b0}
+.status p{margin:0 0 10px}
+.status .btn.wa{background:#25a35a;color:#fff}
+.status .btn.ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.info{display:grid;gap:26px}
+.info h3{margin-bottom:8px}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}
+.hours li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.hours li.closed span:last-child{color:var(--muted)}
+.hours li.today{color:var(--or-hi);font-weight:700}
+.info p{margin:0}
+.info a{text-decoration-color:var(--or);text-underline-offset:3px}
+
+/* Over ons */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about .snap{transform:rotate(-2deg);aspect-ratio:5/3}
+.about p{margin:0 0 16px;max-width:60ch}
+.about .lead{font-size:22px;color:#fff;margin-top:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:22px 0 0}
+.tags li{border:1.5px solid var(--or);color:var(--or);border-radius:999px;padding:5px 14px;font-weight:600;font-size:16px}
+
+footer{border-top:2px solid rgba(255,255,255,.85);padding:42px max(5vw,16px) 28px;background:rgba(0,0,0,.4)}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:24px}
+footer b{display:block;color:var(--or);font:400 21px/1.2 "Yeseva One",serif;margin-bottom:6px}
+footer p{margin:0;font-size:17px;color:#e0d8d2}
+.small{max-width:1180px;margin:28px auto 0;font-size:15px;color:var(--muted)}
+
+@media(max-width:860px){
+  .hero .wrap,.res-grid,.about .wrap,.xmas-board{grid-template-columns:minmax(0,1fr)}
+  .photos{max-width:560px}
+}
+@media(max-width:600px){
+  .logo span{display:none}
+  nav{width:100%;justify-content:space-between}
+  nav a{padding:0 10px}
+  .hero h1{font-size:40px}
+  .gangen > div{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#top"><b>Za-No'da</b><span>Turks Eethuis · Breda</span></a>
+    <nav aria-label="Hoofdmenu">
+      <a href="#menu">Menu</a>
+      <a href="#reserveren" class="cta">Reserveren</a>
+      <a href="#over-ons">Over ons</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ KERSTMENU ============
+     Dit blok verdwijnt vanzelf na de datum bij KERST_TOT (in het blok INSTELLINGEN onderaan).
+     Volgend jaar: pas de gerechten, de prijs en KERST_TOT aan. -->
+<section class="band xmas" id="kerstmenu">
+  <div class="wrap">
+    <div class="xmas-board">
+      <div class="xmas-head">
+        <p class="kicker">Kerst bij Za-No'da</p>
+        <h2>Kerstmenu 2026</h2>
+        <p>Een speciaal driegangenmenu, met liefde bereid, om met je familie en vrienden van de feestdagen te genieten.</p>
+        <ul class="tags">
+          <li>Kerstavond 24 dec</li>
+          <li>1e kerstdag 25 dec</li>
+          <li>2e kerstdag 26 dec</li>
+        </ul>
+        <p class="prijs">€ 37,50<span>per persoon</span></p>
+        <p class="kerst-keuze">Eet het bij ons in de zaak of haal het af aan de Sluissingel 4.</p>
+        <div class="btns">
+          <a class="btn or" href="#reserveren">Reserveer een tafel</a>
+          <a class="btn line" id="kerst-wa" href="https://wa.me/31628180518" target="_blank" rel="noopener">Afhalen bestellen via WhatsApp</a>
+        </div>
+        <p class="hint">Reserveer je een tafel? Zet dan bij de opmerking dat je het kerstmenu wilt. Bellen kan ook: <a href="tel:+31628180518">06 28180518</a>.</p>
+      </div>
+      <dl class="gangen">
+        <div>
+          <dt>Voorgerecht</dt>
+          <dd>5 verschillende soorten meze (Turkse tapas), geserveerd met Turks brood</dd>
+        </div>
+        <div>
+          <dt>Hoofdgerecht</dt>
+          <dd>Lamsvlees of kalfsvlees, langzaam gegaard in de oven met onze speciale kruiden uit Turkije en op traditionele wijze klaargemaakt
+            <span class="met">Geserveerd met:</span>
+            <ul>
+              <li><b>Bulgur</b> – gebroken tarwekorrels</li>
+              <li><b>Pilav</b> – Turkse witte rijst met vermicelli</li>
+              <li><b>Salata</b> – Turkse rauwkostsalade</li>
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt>Nagerecht</dt>
+          <dd>Baklava – Turkse zoetigheid</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Za-No'da Turks Eethuis</p>
+      <div class="frame"><h1>Authentiek Turks eten, met liefde gekookt</h1></div>
+      <p>Een kleinschalig familie-eethuis aan de Sluissingel in Breda, met huisgemaakte gerechten en een persoonlijke ontvangst.</p>
+      <div class="btns">
+        <a class="btn or" href="#reserveren">Reserveer een tafel</a>
+        <a class="btn line" href="#menu">Bekijk het menu</a>
+      </div>
+      <ul class="facts">
+        <li>Di t/m zo vanaf 16:00</li>
+        <li>Halal</li>
+        <li>Terras</li>
+        <li>Ook afhalen</li>
+      </ul>
+    </div>
+    <div class="photos">
+      <figure class="snap big"><img src="img/shoarma.jpg" alt="Bord met Turks gekruid vlees en verse salade, met friet en brood op de achtergrond" width="1360" height="1020"></figure>
+      <figure class="snap small"><img src="img/sarma.jpg" alt="Schaal met zelfgemaakte gevulde druivenbladeren" width="606" height="550"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============
+     Zodra de menukaart klaar is, komt die hier. Het blok "notice" kan dan weg. -->
+<section class="band" id="menu">
+  <div class="wrap">
+    <hr class="rule">
+    <div class="intro">
+      <h2>Menu</h2>
+      <p>Huisgemaakte Turkse gerechten, halal en vers bereid. Er zijn ook vegetarische opties.</p>
+    </div>
+    <div class="notice">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 5v6M10 14v1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Onze volledige menukaart met prijzen komt hier binnenkort. Vragen over een gerecht? Bel ons gerust op <a href="tel:+31628180518">06 28180518</a>.</span>
+    </div>
+    <div class="menu">
+      <article class="cat">
+        <figure class="snap"><img src="img/sarma.jpg" alt="Gevulde druivenbladeren" width="606" height="550" loading="lazy"></figure>
+        <h3>Voorgerechten &amp; lunch</h3>
+        <p>Soep, hartige gebakjes uit de oven en klassieke Turkse lunchgerechten.</p>
+      </article>
+      <article class="cat">
+        <figure class="snap"><img src="img/cacik.jpg" alt="Cacık: Turkse yoghurt met komkommer, paprikapoeder en peterselie" width="522" height="550" loading="lazy"></figure>
+        <h3>Salades &amp; meze</h3>
+        <p>Frisse Turkse salades en meze om te delen, met warm Turks brood.</p>
+      </article>
+      <article class="cat">
+        <figure class="snap"><img src="img/kofte-broodje.jpg" alt="Turks brood gevuld met gegrilde köfte en salade" width="519" height="550" loading="lazy"></figure>
+        <h3>Broodjes</h3>
+        <p>Vers Turks brood uit de oven, gevuld met gekruid vlees van de grill.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESERVEREN ============ -->
+<section class="band" id="reserveren">
+  <div class="wrap">
+    <hr class="rule">
+    <div class="intro">
+      <h2>Reserveren</h2>
+      <p id="res-intro">Kies een dag en tijd en vul je gegevens in.</p>
+    </div>
+    <div class="res-grid">
+      <div>
+        <form id="res-form" novalidate>
+          <div class="row">
+            <label>Datum<input id="f-datum" name="datum" type="date" required></label>
+            <label>Tijd<select id="f-tijd" name="tijd" required></select></label>
+            <label>Personen<select id="f-pers" name="personen" required></select></label>
+          </div>
+          <p class="avail" id="f-avail" aria-live="polite"></p>
+          <div class="row">
+            <label>Naam<input id="f-naam" name="naam" autocomplete="name" required></label>
+            <label>Telefoon<input id="f-tel" name="telefoon" type="tel" autocomplete="tel" required></label>
+          </div>
+          <label>E-mail <small>(hier komt je bevestiging naartoe)</small><input id="f-mail" name="email" type="email" autocomplete="email" required></label>
+          <label>Opmerking <small>(optioneel, bijv. kerstmenu, kinderstoel of allergie)</small><textarea id="f-opm" name="opmerking"></textarea></label>
+          <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+          <p class="err" id="f-err" role="alert"></p>
+          <button class="btn or" type="submit" id="f-send">Reserveren</button>
+          <p class="hint" id="f-hint">Met een grotere groep? Bel ons even, dan regelen we het samen.</p>
+        </form>
+        <div class="status" id="res-status" role="status" aria-live="polite"></div>
+      </div>
+      <aside class="info">
+        <div>
+          <h3>Openingstijden</h3>
+          <ul class="hours" id="hours">
+            <li data-d="1" class="closed"><span>Maandag</span><span>Gesloten</span></li>
+            <li data-d="2"><span>Dinsdag</span><span>16:00 – 23:00</span></li>
+            <li data-d="3"><span>Woensdag</span><span>16:00 – 23:00</span></li>
+            <li data-d="4"><span>Donderdag</span><span>16:00 – 23:00</span></li>
+            <li data-d="5"><span>Vrijdag</span><span>16:00 – 23:00</span></li>
+            <li data-d="6"><span>Zaterdag</span><span>16:00 – 23:00</span></li>
+            <li data-d="0"><span>Zondag</span><span>16:00 – 23:00</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Adres</h3>
+          <p>Sluissingel 4<br>4811 TA Breda</p>
+          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Za-No%27da+Turks+Eethuis+Sluissingel+4+Breda">Route in Google Maps</a></p>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p>Telefoon: <a href="tel:+31628180518">06 28180518</a></p>
+          <p>E-mail: <a href="mailto:zanoda.eethuis@gmail.com">zanoda.eethuis@gmail.com</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OVER ONS ============ -->
+<section class="band about" id="over-ons">
+  <div class="wrap">
+    <figure class="snap"><img src="img/zaak.jpg" alt="De gevel van Turks Eethuis Za-No'da aan de Sluissingel, met tafeltjes op het terras" width="630" height="378" loading="lazy"></figure>
+    <div>
+      <h2>Over ons</h2>
+      <p class="lead">Bij Za-No'da eet je zoals bij een Turkse familie thuis.</p>
+      <p>Za-No'da is een klein, huiselijk eethuis waar alles met liefde wordt gemaakt. We koken de gerechten waarmee we zijn opgegroeid, vers en op de manier waarop ze bedoeld zijn. Het vlees gaart langzaam, het brood komt warm uit de oven en de thee staat altijd klaar.</p>
+      <p>Gastvrijheid staat bij ons voorop. We nemen graag de tijd voor een praatje en zorgen dat je je meteen thuis voelt. Of je nu komt voor een rustig diner, iets te vieren hebt met een groep of je eten meeneemt naar huis.</p>
+      <p>Sluit je avond af met een Turkse koffie of thee en iets zoets, binnen of buiten op het terras aan de Sluissingel. Afiyet olsun, eet smakelijk!</p>
+      <ul class="tags">
+        <li>Halal</li>
+        <li>Vegetarische opties</li>
+        <li>Terras</li>
+        <li>Afhalen</li>
+        <li>Groepen welkom</li>
+        <li>Kinderstoelen</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Za-No'da Turks Eethuis</b><p>Authentiek Turks eten in het hart van Breda.</p></div>
+    <div><b>Adres</b><p>Sluissingel 4<br>4811 TA Breda</p></div>
+    <div><b>Contact</b><p><a href="tel:+31628180518">06 28180518</a><br><a href="mailto:zanoda.eethuis@gmail.com">zanoda.eethuis@gmail.com</a></p></div>
+    <div><b>Open</b><p>Di t/m zo 16:00 – 23:00<br>Maandag gesloten</p></div>
+  </div>
+  <p class="small">© <span id="jaar">2026</span> Za-No'da Turks Eethuis</p>
+</footer>
+
+<script>
+{
+  /* ================= INSTELLINGEN — hier pas je het makkelijk aan =================
+     RESERVERINGS_URL: de webapp-link van het Google-reserveringssysteem (zie reserveringen.gs).
+                       Leeg = reserveringen gaan als aanvraag per mail naar EMAIL.
+     EMAIL:            waar aanvragen naartoe gaan zolang RESERVERINGS_URL leeg is
+     WHATSAPP:         nummer voor de reserveknop via WhatsApp (landcode zonder +, zonder 0)
+     GESLOTEN:         dagen zonder reserveringen (0 = zondag, 1 = maandag ... 6 = zaterdag)
+     EERSTE / LAATSTE: vroegste en laatste reserveertijd
+     MAX_PERSONEN:     grootste groep die online kan reserveren
+     KERST_TOT:        laatste dag waarop het kerstmenu bovenaan de site staat (jaar-maand-dag).
+                       Daarna verdwijnt het blok vanzelf. */
+  const RESERVERINGS_URL = "https://script.google.com/macros/s/AKfycbyZ08N0c4OG71hDthXtXj-7-JQqAcG8RwiIUgLTkhvUHMzTZZGGiUueFg7y1Qz90d7v/exec";
+  const EMAIL = "zanoda.eethuis@gmail.com";
+  const WHATSAPP = "31628180518";
+  const GESLOTEN = [1];
+  const EERSTE = "16:00", LAATSTE = "21:30", MAX_PERSONEN = 12;
+  const KERST_TOT = "2026-12-26";
+  /* ============================================================================== */
+
+  const $ = id => document.getElementById(id);
+  const dagen = ["zondag","maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag"];
+  const form = $("res-form"), status = $("res-status"), err = $("f-err"), send = $("f-send");
+  const tijdSel = $("f-tijd"), datumIn = $("f-datum"), avail = $("f-avail");
+  const systeem = RESERVERINGS_URL.trim() !== "";
+
+  $("res-intro").textContent = systeem
+    ? "Kies een dag en tijd en vul je gegevens in. Je reservering is direct bevestigd en je krijgt een bevestiging per mail."
+    : "Kies een dag en tijd en vul je gegevens in.";
+  send.textContent = "Reserveren";
+
+  // Tijden en personen
+  const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+  const tijden = [];
+  for (let m = toMin(EERSTE); m <= toMin(LAATSTE); m += 30) {
+    tijden.push(String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"));
+  }
+  function vulTijden(vol) {
+    const keuze = tijdSel.value || "18:00";
+    tijdSel.innerHTML = tijden.map(t => {
+      const isVol = vol.includes(t);
+      return `<option value="${t}"${isVol ? " disabled" : ""}>${t}${isVol ? " (vol)" : ""}</option>`;
+    }).join("");
+    const vrij = tijden.filter(t => !vol.includes(t));
+    tijdSel.value = vrij.includes(keuze) ? keuze : (vrij.find(t => t >= keuze) || vrij[0] || "");
+    return vrij.length;
+  }
+  vulTijden([]);
+  $("f-pers").innerHTML = Array.from({length: MAX_PERSONEN}, (_, i) => i + 1)
+    .map(n => `<option value="${n}"${n === 2 ? " selected" : ""}>${n} ${n === 1 ? "persoon" : "personen"}</option>`).join("");
+
+  // Datum
+  const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const vandaag = new Date();
+  datumIn.min = iso(vandaag);
+  const eerste = new Date(vandaag);
+  while (GESLOTEN.includes(eerste.getDay())) eerste.setDate(eerste.getDate() + 1);
+  datumIn.value = iso(eerste);
+
+  const li = document.querySelector(`#hours li[data-d="${vandaag.getDay()}"]`);
+  if (li) li.classList.add("today");
+  $("jaar").textContent = vandaag.getFullYear();
+
+  // Kerstmenu: na KERST_TOT verbergen, anders de WhatsApp-knop een kant-en-klaar bericht geven
+  const kerst = $("kerstmenu");
+  if (kerst) {
+    if (iso(vandaag) > KERST_TOT) {
+      kerst.hidden = true;
+    } else {
+      const kerstTekst = "Hallo Za-No'da, ik wil graag het kerstmenu bestellen om af te halen.\nDag (24, 25 of 26 december): \nHoe laat ophalen: \nAantal personen: \nLamsvlees of kalfsvlees: \nNaam: ";
+      $("kerst-wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(kerstTekst);
+    }
+  }
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  const leesbaar = v => { const d = new Date(v + "T12:00"); return dagen[d.getDay()] + " " + d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear(); };
+  const dagVan = v => new Date(v + "T12:00").getDay();
+
+  async function haal(url, opties = {}) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+    try {
+      const res = await fetch(url, {...opties, signal: ctrl.signal});
+      if (!res.ok) throw new Error("status " + res.status);
+      return await res.json();
+    } finally { clearTimeout(timer); }
+  }
+
+  // Beschikbaarheid ophalen (alleen met reserveringssysteem)
+  let vraagNr = 0;
+  async function checkBeschikbaarheid() {
+    const v = datumIn.value;
+    avail.className = "avail";
+    if (!v) { avail.textContent = ""; return; }
+    if (GESLOTEN.includes(dagVan(v))) {
+      avail.className = "avail warn";
+      avail.textContent = "Op " + dagen[dagVan(v)] + " zijn we gesloten. Kies een andere dag.";
+      return;
+    }
+    if (!systeem) { avail.textContent = ""; return; }
+    const nr = ++vraagNr;
+    avail.textContent = "Beschikbaarheid controleren…";
+    try {
+      const data = await haal(RESERVERINGS_URL + "?actie=beschikbaarheid&datum=" + encodeURIComponent(v));
+      if (nr !== vraagNr) return;
+      const vrij = vulTijden(Array.isArray(data.vol) ? data.vol : []);
+      if (vrij === 0) { avail.className = "avail warn"; avail.textContent = "Deze dag is helaas volgeboekt. Kies een andere dag of bel ons."; }
+      else avail.textContent = data.vol && data.vol.length ? "Tijden met (vol) zijn al volgeboekt." : "Alle tijden zijn nog beschikbaar.";
+    } catch (x) {
+      if (nr !== vraagNr) return;
+      vulTijden([]);
+      avail.textContent = "";
+    }
+  }
+  datumIn.addEventListener("change", checkBeschikbaarheid);
+  checkBeschikbaarheid();
+
+  function check(d) {
+    if (!d.datum) return "Kies een datum.";
+    if (d.datum < iso(new Date())) return "Kies een datum vanaf vandaag.";
+    if (GESLOTEN.includes(dagVan(d.datum))) return "Op " + dagen[dagVan(d.datum)] + " zijn we gesloten. Kies een andere dag.";
+    if (!d.tijd) return "Er is geen tijd meer vrij op deze dag. Kies een andere dag.";
+    if (!d.naam.trim()) return "Vul je naam in.";
+    if (d.telefoon.replace(/\D/g, "").length < 9) return "Vul een geldig telefoonnummer in.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) return "Vul een geldig e-mailadres in.";
+    return "";
+  }
+
+  function toon(html, soort) {
+    status.className = "status show " + soort;
+    status.innerHTML = html;
+    form.hidden = true;
+    status.scrollIntoView({block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  }
+  function terug() { status.className = "status"; form.hidden = false; $("f-naam").focus(); }
+
+  function alternatief(d) {
+    const tekst = `Hallo Za-No'da, ik wil graag reserveren:\nNaam: ${d.naam}\nDatum: ${leesbaar(d.datum)}\nTijd: ${d.tijd}\nPersonen: ${d.personen}\nTelefoon: ${d.telefoon}` + (d.opmerking.trim() ? `\nOpmerking: ${d.opmerking}` : "");
+    const wa = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(tekst);
+    toon(`<h3>Bijna klaar</h3>
+      <p>Je reservering kon niet automatisch worden verstuurd. Stuur hem met één klik via WhatsApp, of bel ons op <b>06 28180518</b>.</p>
+      <div class="btns"><a class="btn wa" href="${wa}" target="_blank" rel="noopener">Verstuur via WhatsApp</a>
+      <button type="button" class="btn ghost" id="res-back">Gegevens aanpassen</button></div>`, "alt");
+    $("res-back").addEventListener("click", terug);
+  }
+
+  function bedankt(d, bevestigd) {
+    const p = d.personen === "1" ? "persoon" : "personen";
+    toon(`<h3>${bevestigd ? "Je reservering is bevestigd" : "Bedankt voor je reservering"}, ${esc(d.naam.trim().split(" ")[0])}!</h3>
+      <p>${bevestigd
+        ? `We zien je graag op <b>${esc(leesbaar(d.datum))} om ${esc(d.tijd)}</b> met ${esc(d.personen)} ${p}. Je krijgt ook een bevestiging per mail.`
+        : `Je reservering voor <b>${esc(leesbaar(d.datum))} om ${esc(d.tijd)}</b> met ${esc(d.personen)} ${p} is bij ons binnen. Tot dan!`}</p>
+      <p>Iets veranderen of annuleren? Bel ons op <b>06 28180518</b>.</p>`, "ok");
+  }
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    const fout = check(d);
+    err.textContent = fout;
+    if (fout) return;
+    if (d.website) { bedankt(d, systeem); return; } // spam-bot
+    send.disabled = true;
+    const label = send.textContent;
+    send.textContent = "Bezig…";
+    try {
+      if (systeem) {
+        // Body als platte tekst: zo werkt het zonder extra toestemming van de browser
+        const data = await haal(RESERVERINGS_URL, {method: "POST", body: JSON.stringify(d)});
+        if (data.ok) { bedankt(d, true); form.reset(); datumIn.value = iso(eerste); return; }
+        if (data.reden === "vol") {
+          err.textContent = `Sorry, ${d.tijd} op ${leesbaar(d.datum)} is net volgeboekt. Kies een andere tijd.`;
+          checkBeschikbaarheid();
+          return;
+        }
+        err.textContent = data.bericht || "Er ging iets mis. Probeer het opnieuw of bel ons.";
+        return;
+      }
+      const data = await haal("https://formsubmit.co/ajax/" + EMAIL, {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "Accept": "application/json"},
+        body: JSON.stringify({
+          _subject: `Nieuwe reservering: ${d.naam}, ${leesbaar(d.datum)} om ${d.tijd} (${d.personen} p.)`,
+          _template: "table", _captcha: "false", _replyto: d.email,
+          Naam: d.naam, Telefoon: d.telefoon, Email: d.email,
+          Datum: leesbaar(d.datum), Tijd: d.tijd, Personen: d.personen, Opmerking: d.opmerking || "-"
+        })
+      });
+      if (String(data.success) !== "true") throw new Error("niet verstuurd");
+      bedankt(d, false);
+      form.reset(); datumIn.value = iso(eerste);
+    } catch (x) {
+      alternatief(d);
+    } finally {
+      send.disabled = false;
+      send.textContent = label;
+    }
+  });
+}
+</script>
+</body>
+</html>
